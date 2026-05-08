@@ -44,6 +44,11 @@ export const getTeamLogo = (teamName: string): string => {
     'almeria': 'almeria.png'
   };
 
-  const filename = mapping[normalized] || 'default_logo.png';
-  return `/logos/${filename}`;
+  const filename = mapping[normalized];
+  if (filename) {
+    return `/logos/${filename}`;
+  }
+  
+  // Fallback a DiceBear identicons si no hay logo local
+  return `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(teamName)}`;
 };
