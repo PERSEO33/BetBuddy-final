@@ -17,6 +17,7 @@ import { useHistory } from 'react-router-dom';
 import { biometricService } from '../services/biometricService';
 import api from '../services/api';
 import { Camera as CapCamera, CameraResultType } from '@capacitor/camera';
+import { getTeamLogo } from '../utils/logoHelper';
 
 const Profile: React.FC = () => {
   const { user, logout, updateUser } = useAuth();
@@ -149,9 +150,15 @@ const Profile: React.FC = () => {
                       </IonBadge>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <div style={{ flex: 1, fontWeight: '600' }}>{bet.match?.home}</div>
+                      <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+                        <img src={getTeamLogo(bet.match?.home || '')} style={{ width: '20px', height: '20px', marginRight: '8px' }} />
+                        <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>{bet.match?.home}</span>
+                      </div>
                       <div style={{ padding: '0 10px', opacity: 0.4 }}>vs</div>
-                      <div style={{ flex: 1, fontWeight: '600', textAlign: 'right' }}>{bet.match?.away}</div>
+                      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+                        <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>{bet.match?.away}</span>
+                        <img src={getTeamLogo(bet.match?.away || '')} style={{ width: '20px', height: '20px', marginLeft: '8px' }} />
+                      </div>
                     </div>
                     <div style={{ textAlign: 'center', marginTop: '8px', fontSize: '1.1rem', fontWeight: '800' }}>
                       Tu pronóstico: {bet.homeScore} - {bet.awayScore}

@@ -16,6 +16,7 @@ import {
 } from '@ionic/react';
 import { useParams } from 'react-router-dom';
 import { soccerService } from '../services/soccerService';
+import { getTeamLogo } from '../utils/logoHelper';
 
 const TeamDetail: React.FC = () => {
   const { name } = useParams<{ name: string }>();
@@ -53,8 +54,8 @@ const TeamDetail: React.FC = () => {
           padding: '30px 20px',
           textAlign: 'center'
         }}>
-          <IonAvatar style={{ width: '80px', height: '80px', margin: '0 auto 16px' }}>
-            <img src={`https://api.dicebear.com/7.x/identicon/svg?seed=${name}`} />
+          <IonAvatar style={{ width: '80px', height: '80px', margin: '0 auto 16px', background: 'transparent' }}>
+            <img src={getTeamLogo(name)} alt={name} />
           </IonAvatar>
           <h1 style={{ margin: 0, fontSize: '1.5rem', fontWeight: '800' }}>{name}</h1>
           <p style={{ opacity: 0.6 }}>Plantilla Oficial 2025/26</p>

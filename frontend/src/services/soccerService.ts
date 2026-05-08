@@ -46,5 +46,15 @@ export const soccerService = {
   async getTopScorers() {
     const response = await api.get('/api/players/top-scorers');
     return response.data;
+  },
+
+  async getLeagueResults(jornada: number) {
+    const response = await api.get(`/api/league/results/${jornada}`);
+    return response.data;
+  },
+
+  async getSimulationState() {
+    const response = await api.get('/api/simulation/state');
+    return response.data;
   }
 };
